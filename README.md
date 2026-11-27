@@ -4,6 +4,8 @@ A Tiny Tapeout digital logic project by Aniket Dixit and Michael Vert.
 
 Wokwi Project: https://wokwi.com/projects/478889023003507713
 
+GDS viewer (1x1 chip with all transistors modeled): https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=https%3A%2F%2Fskyvk18.github.io%2F101-password-lock%2F%2Ftinytapeout.oas
+
 ## Overview
 
 101 Password Logic is a purely combinational 3-bit password lock designed at the gate level in Wokwi for silicon fabrication through Tiny Tapeout. It checks a 3-bit binary input against the target password 101 and lights up either a green unlocked LED or a red locked LED depending on whether the combination matches.
