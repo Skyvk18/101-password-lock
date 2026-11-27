@@ -1,39 +1,34 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/wokwi_test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# 101 Password Logic
 
-# Tiny Tapeout Wokwi Project Template
+A Tiny Tapeout digital logic project by Aniket Dixit and Michael Vert.
 
-- [Read the documentation for project](docs/info.md)
+Wokwi Project: https://wokwi.com/projects/478889023003507713
 
-## What is Tiny Tapeout?
+## Overview
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+101 Password Logic is a purely combinational 3-bit password lock designed at the gate level in Wokwi for silicon fabrication through Tiny Tapeout. It checks a 3-bit binary input against the target password 101 and lights up either a green unlocked LED or a red locked LED depending on whether the combination matches.
 
-To learn more and get started, visit https://tinytapeout.com.
+## Circuit Design
 
-## Wokwi Projects
+The entire lock circuit is implemented inside the chip using two NOT gates and two AND gates, with no clock required. The first NOT gate inverts bit 1 (ui[1]), and the two AND gates combine ui[0], inverted ui[1], and ui[2] to produce the unlocked signal on uo[0]. The second NOT gate inverts uo[0] to produce the locked signal on uo[1]. When the input is 101, uo[0] goes high and uo[1] goes low; for all other seven combinations, uo[0] stays low and uo[1] goes high.
 
-Edit the [info.yaml](info.yaml) and change the `wokwi_id` to the ID of your Wokwi project. You can find the ID in the URL of your project, it's the big number after `wokwi.com/projects /`.
+## Pinout
 
-The GitHub action will automatically fetch the digital netlist from Wokwi and build the ASIC files.
+ui[0]: Password Bit 0
 
-## Enable GitHub actions to build the results page
+ui[1]: Password Bit 1
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+ui[2]: Password Bit 2
 
-## Resources
+uo[0]: Green LED (Unlocked)
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+uo[1]: Red LED (Locked)
 
-## What next?
+## Testing
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+Open the Wokwi project link above and start the simulation, or test on the Tiny Tapeout demo board using the first three input switches. Set ui[0] ON, ui[1] OFF, and ui[2] ON (101) to confirm the green LED turns on and the red LED turns off. Changing any switch to any other pattern such as 000, 100, or 110 should turn the green LED off and the red LED on.
+
+## Repository Files
+
+info.yaml contains the Tiny Tapeout project metadata, Wokwi ID, and pinout configuration.
+docs/info.md contains the project datasheet documentation.
