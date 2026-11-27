@@ -4,7 +4,7 @@ A Tiny Tapeout digital logic project by Aniket Dixit and Michael Vert.
 
 Wokwi Project: https://wokwi.com/projects/478889023003507713
 
-GDS viewer (1x1 chip with all transistors modeled): https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=https%3A%2F%2Fskyvk18.github.io%2F101-password-lock%2F%2Ftinytapeout.oas
+3D Silicon Layout (GDS viewer): https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=https%3A%2F%2Fskyvk18.github.io%2F101-password-lock%2F%2Ftinytapeout.oas
 
 ## Overview
 
